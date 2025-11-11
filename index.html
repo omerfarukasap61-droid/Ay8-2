@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hastasindan.com - AI Vaka Sınıflandırması</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">hastasindan.com</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" id="login-link">Giriş Yap</a></li>
+                    <li><a href="#" class="nav-link" id="register-link">Kayıt Ol</a></li>
+                    <li><a href="#" class="btn-primary">Yeni Vaka Yükle</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="search-section">
+        <div class="container">
+            <form id="main-search-form">
+                <input type="text" id="search-input" placeholder="Vaka ID, tanı veya şikayet ile ara...">
+                <button type="submit" class="btn-search">ARA</button>
+            </form>
+        </div>
+    </section>
+
+    <main class="container content-area">
+
+        <aside class="filters">
+            <h2>Vaka Filtreleri</h2>
+            
+            <input type="text" id="filter-search-input" placeholder="Filtrelerde ara (örn: WBC, ALT...)">
+
+            <form id="filter-form">
+
+                <details class="filter-category" open>
+                    <summary>Hemogram</summary>
+                    <div class="filter-content">
+                        <div class="filter-subgroup"><label>RBC:</label><div class="range-inputs"><input type="number" id="rbc_min" placeholder="Min" step="0.01"><input type="number" id="rbc_max" placeholder="Max" step="0.01"></div></div>
+                        <div class="filter-subgroup"><label>HGB:</label><div class="range-inputs"><input type="number" id="hgb_min" placeholder="Min" step="0.1"><input type="number" id="hgb_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>HCT:</label><div class="range-inputs"><input type="number" id="hct_min" placeholder="Min" step="0.1"><input type="number" id="hct_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>MCV:</label><div class="range-inputs"><input type="number" id="mcv_min" placeholder="Min" step="0.1"><input type="number" id="mcv_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>MCH:</label><div class="range-inputs"><input type="number" id="mch_min" placeholder="Min" step="0.1"><input type="number" id="mch_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>MCHC:</label><div class="range-inputs"><input type="number" id="mchc_min" placeholder="Min" step="0.1"><input type="number" id="mchc_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>RDW:</label><div class="range-inputs"><input type="number" id="rdw_min" placeholder="Min" step="0.1"><input type="number" id="rdw_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>WBC:</label><div class="range-inputs"><input type="number" id="wbc_min" placeholder="Min" step="0.01"><input type="number" id="wbc_max" placeholder="Max" step="0.01"></div></div>
+                        <div class="filter-subgroup"><label>Nötrofil (NEU):</label><div class="range-inputs"><input type="number" id="neu_min" placeholder="Min" step="0.1"><input type="number" id="neu_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>Lenfosit (LYM):</label><div class="range-inputs"><input type="number" id="lym_min" placeholder="Min" step="0.1"><input type="number" id="lym_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>Monosit (MON):</label><div class="range-inputs"><input type="number" id="mon_min" placeholder="Min" step="0.1"><input type="number" id="mon_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>Eozinofil (EOS):</label><div class="range-inputs"><input type="number" id="eos_min" placeholder="Min" step="0.01"><input type="number" id="eos_max" placeholder="Max" step="0.01"></div></div>
+                        <div class="filter-subgroup"><label>Bazofil (BAS):</label><div class="range-inputs"><input type="number" id="bas_min" placeholder="Min" step="0.01"><input type="number" id="bas_max" placeholder="Max" step="0.01"></div></div>
+                        <div class="filter-subgroup"><label>PLT:</label><div class="range-inputs"><input type="number" id="plt_min" placeholder="Min" step="1"><input type="number" id="plt_max" placeholder="Max" step="1"></div></div>
+                        <div class="filter-subgroup"><label>MPV:</label><div class="range-inputs"><input type="number" id="mpv_min" placeholder="Min" step="0.1"><input type="number" id="mpv_max" placeholder="Max" step="0.1"></div></div>
+                        <div class="filter-subgroup"><label>PDW:</label><div class="range-inputs"><input type="number" id="pdw_min" placeholder="Min" step="0.1"><input type="number" id="pdw_max" placeholder="Max" step="0.1"></div></div>
+                    </div>
+                </details>
+
+                <details class="filter-category">
+                    <summary>Biyokimya</summary>
+                    <div class="filter-content">
+                        <details class="filter-subcategory"><summary>Böbrek Fonksiyonları</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>Üre / BUN:</label><div class="range-inputs"><input type="number" id="bun_min" placeholder="Min" step="0.1"><input type="number" id="bun_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Kreatinin:</label><div class="range-inputs"><input type="number" id="cre_min" placeholder="Min" step="0.01"><input type="number" id="cre_max" placeholder="Max" step="0.01"></div></div>
+                            <div class="filter-subgroup"><label>eGFR:</label><div class="range-inputs"><input type="number" id="egfr_min" placeholder="Min" step="1"><input type="number" id="egfr_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Ürik Asit:</label><div class="range-inputs"><input type="number" id="ua_min" placeholder="Min" step="0.1"><input type="number" id="ua_max" placeholder="Max" step="0.1"></div></div>
+                        </div></details>
+                        <details class="filter-subcategory"><summary>Elektrolitler</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>Sodyum:</label><div class="range-inputs"><input type="number" id="na_min" placeholder="Min" step="1"><input type="number" id="na_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Potasyum:</label><div class="range-inputs"><input type="number" id="k_min" placeholder="Min" step="0.1"><input type="number" id="k_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Klorür:</label><div class="range-inputs"><input type="number" id="cl_min" placeholder="Min" step="1"><input type="number" id="cl_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Bikarbonat:</label><div class="range-inputs"><input type="number" id="hco3_min" placeholder="Min" step="0.1"><input type="number" id="hco3_max" placeholder="Max" step="0.1"></div></div>
+                        </div></details>
+                        <details class="filter-subcategory"><summary>Karaciğer Fonksiyonları</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>ALT:</label><div class="range-inputs"><input type="number" id="alt_min" placeholder="Min" step="1"><input type="number" id="alt_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>AST:</label><div class="range-inputs"><input type="number" id="ast_min" placeholder="Min" step="1"><input type="number" id="ast_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>ALP:</label><div class="range-inputs"><input type="number" id="alp_min" placeholder="Min" step="1"><input type="number" id="alp_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>GGT:</label><div class="range-inputs"><input type="number" id="ggt_min" placeholder="Min" step="1"><input type="number" id="ggt_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Total Bilirubin:</label><div class="range-inputs"><input type="number" id="tbil_min" placeholder="Min" step="0.1"><input type="number" id="tbil_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Direkt Bilirubin:</label><div class="range-inputs"><input type="number" id="dbil_min" placeholder="Min" step="0.1"><input type="number" id="dbil_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Albumin:</label><div class="range-inputs"><input type="number" id="alb_min" placeholder="Min" step="0.1"><input type="number" id="alb_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Total Protein:</label><div class="range-inputs"><input type="number" id="tp_min" placeholder="Min" step="0.1"><input type="number" id="tp_max" placeholder="Max" step="0.1"></div></div>
+                        </div></details>
+                        <details class="filter-subcategory"><summary>Lipid (Yağ) Paneli</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>Total Kolesterol:</label><div class="range-inputs"><input type="number" id="chol_min" placeholder="Min" step="1"><input type="number" id="chol_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>LDL:</label><div class="range-inputs"><input type="number" id="ldl_min" placeholder="Min" step="1"><input type="number" id="ldl_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>HDL:</label><div class="range-inputs"><input type="number" id="hdl_min" placeholder="Min" step="1"><input type="number" id="hdl_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Trigliserid:</label><div class="range-inputs"><input type="number" id="trig_min" placeholder="Min" step="1"><input type="number" id="trig_max" placeholder="Max" step="1"></div></div>
+                        </div></details>
+                        <details class="filter-subcategory"><summary>Diyabet ve Metabolizma</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>Glukoz:</label><div class="range-inputs"><input type="number" id="glu_min" placeholder="Min" step="1"><input type="number" id="glu_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Hemoglobin A1c:</label><div class="range-inputs"><input type="number" id="hba1c_min" placeholder="Min" step="0.1"><input type="number" id="hba1c_max" placeholder="Max" step="0.1"></div></div>
+                        </div></details>
+                        <details class="filter-subcategory"><summary>Kardiyak (Kalp) Belirteçleri</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>Troponin:</label><div class="range-inputs"><input type="number" id="trop_min" placeholder="Min" step="0.01"><input type="number" id="trop_max" placeholder="Max" step="0.01"></div></div>
+                            <div class="filter-subgroup"><label>CK-MB:</label><div class="range-inputs"><input type="number" id="ckmb_min" placeholder="Min" step="0.1"><input type="number" id="ckmb_max" placeholder="Max" step="0.1"></div></div>
+                        </div></details>
+                        <details class="filter-subcategory"><summary>Diğer Testler</summary><div class="filter-content">
+                            <div class="filter-subgroup"><label>Amilaz:</label><div class="range-inputs"><input type="number" id="amyl_min" placeholder="Min" step="1"><input type="number" id="amyl_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>Lipaz:</label><div class="range-inputs"><input type="number" id="lip_min" placeholder="Min" step="1"><input type="number" id="lip_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>LDH:</label><div class="range-inputs"><input type="number" id="ldh_min" placeholder="Min" step="1"><input type="number" id="ldh_max" placeholder="Max" step="1"></div></div>
+                            <div class="filter-subgroup"><label>CRP:</label><div class="range-inputs"><input type="number" id="crp_min" placeholder="Min" step="0.1"><input type="number" id="crp_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Kalsiyum:</label><div class="range-inputs"><input type="number" id="ca_min" placeholder="Min" step="0.1"><input type="number" id="ca_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Magnezyum:</label><div class="range-inputs"><input type="number" id="mg_min" placeholder="Min" step="0.1"><input type="number" id="mg_max" placeholder="Max" step="0.1"></div></div>
+                            <div class="filter-subgroup"><label>Fosfor:</label><div class="range-inputs"><input type="number" id="phos_min" placeholder="Min" step="0.1"><input type="number" id="phos_max" placeholder="Max" step="0.1"></div></div>
+                        </div></details>
+                    </div>
+                </details>
+
+                <details class="filter-category">
+                    <summary>Sosyodemografik Durum</summary>
+                    <div class="filter-content">
+                        <div class="filter-subgroup"><label>Yaş:</label><div class="range-inputs"><input type="number" id="yas_min" placeholder="Min" step="1"><input type="number" id="yas_max" placeholder="Max" step="1"></div></div>
+                        <div class="filter-subgroup"><label>Cinsiyet:</label><input type="text" id="cinsiyet_input" placeholder="Örn: Kadın / Erkek"></div>
+                        <div class="filter-subgroup"><label>Medeni Durum:</label><input type="text" id="medeni_input" placeholder="Örn: Bekar / Evli"></div>
+                        <div class="filter-subgroup"><label>Uyruk:</label><input type="text" id="uyruk_input" placeholder="Örn: T.C."></div>
+                        <div class="filter-subgroup"><label>Sosyoekonomik Durum:</label><input type="text" id="ses_input" placeholder="Örn: Orta / Düşük"></div>
+                    </div>
+                </details>
+
+                <details class="filter-category">
+                    <summary>Polikliniğe Başvuru Şikayeti</summary>
+                    <div class="filter-content">
+                        <div class="filter-subgroup">
+                            <label for="sikayet_text">Şikayet Detayları:</label>
+                            <textarea id="sikayet_text" rows="5" placeholder="Hastanın şikayetini buraya yazın..."></textarea>
+                        </div>
+                    </div>
+                </details>
+
+                <button type="submit" class="btn-filter">Vakaları Getir</button>
+                
+                <button type="button" id="btn-filter-reset" class="btn-filter btn-reset">Filtreleri Sıfırla</button>
+            </form>
+        </aside>
+
+        <section class="listings">
+            <h2>Vaka Sonuçları</h2>
+            </section>
+    </main>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Giriş Yap</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">E-posta:</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Şifre:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Giriş</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Kayıt Ol</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-email">E-posta:</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Şifre:</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password-confirm">Şifre Tekrar:</label>
+                    <input type="password" id="register-password-confirm" required>
+                </div>
+                <button type="submit" class="btn-primary">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="vaka-detay-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="vaka-detay-icerik"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
